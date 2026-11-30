@@ -6,67 +6,46 @@ beforeEach(() => {
     })
 });
 
-describe('GET - Teste de Api - Gestão de usuarios', () => {
+describe('GET - Teste de Api - Catalogo de livros', () => {
 
 
-    it('Deve listar usuarios com sucesso', () => {
+    it('Deve listar livros com sucesso', () => {
         cy.api({
             method: 'GET',
-            url: 'users',
+            url: 'books',
             headers: { 'Authorization': token }
 
         }).should(response => {
             expect(response.status).to.equal(200)
-            expect(response.body.users).to.be.an('array')
         })
     });
 
-    it('Deve validar propriedades de um usuario', () => {
+    it('Deve validar propriedades de um Livro', () => {
         cy.api({
             method: 'GET',
-            url: 'users',
-            headers: { 'Authorization': token }
-
-
-        }).should(response => {
-            expect(response.status).to.equal(200)
-            expect(response.body.users[0]).to.have.property('id')
-            expect(response.body.users[0]).to.have.property('name')
-            expect(response.body.users[0]).to.have.property('email')
-        })
-    });
-
-    it('Deve listar um usuario com sucesso buscando por id', () => {
-        cy.api({
-            method: 'GET',
-            url: 'users/2',
+            url: 'books',
             headers: { 'Authorization': token }
 
 
         }).should(response => {
             expect(response.status).to.equal(200)
-            expect(response.body).to.have.property('id')
-            expect(response.body).to.have.property('name')
-            expect(response.body).to.have.property('email')
+            expect(response.body.books[0]).to.have.property('id')
+            expect(response.body.books[0]).to.have.property('title')
+            expect(response.body.books[0]).to.have.property('category')
         })
-
-
-
     });
 
-    it('Deve listar usuario com sucesso usando filto - parametros', () => {
+    it('Deve listar livros com sucesso usando filtro - parametros', () => {
         cy.api({
             method: "GET",
-            url: 'users',
+            url: 'books',
             headers: { "Authorization": token },
             qs: {
                 page: 1,
                 limit: 20,
-                search: 'Usuario'
+                search: 'Livro'
 
             }
-
-
         }).should(response => {
             expect(response.status).to.equal(200)
         })
@@ -77,107 +56,60 @@ describe('GET - Teste de Api - Gestão de usuarios', () => {
 
 });
 
-describe('POST - Teste de API - Gestão de usuários', () => {
-    it('Deve cadastrar um usuário com sucesso', () => {
-        let email = `fabio${Date.now()}@email.com`
+describe('POST - Teste de API - Catalogo de livros', () => {
+    it('Deve cadastrar um livro com sucesso', () => {
+
         cy.api({
             method: 'POST',
-            url: 'users',
+            url: 'books',
+            headers: { 'Authorization': token },
             body: {
-                "name": "Maria Santos",
-                "email": email,
-                "password": "senha123"
+                "title": "Fluzão 2027 - libertadores",
+                "author": "Fábio Pinheiro",
+                "category": "Literatura Brasileira",
+                "total_copies": 2
             }
 
         }).should(response => {
             expect(response.status).to.equal(201)
-            expect(response.body.message).to.equal('Usuário criado com sucesso.')
+            expect(response.body.message).to.equal('Livro criado com sucesso.')
         })
 
     });
 
-    it('Deve validar um usuario cadastardo com email invalido', () => {
-        cy.api({
-            method: 'POST',
-            url: 'users',
-            body: {
-                "name": "Maria Santos",
-                "email": "amanda800email.com",
-                "password": "senha123"
-            },
-            failOnStatusCode: false
-
-        }).should(response => {
-            expect(response.status).to.equal(400)
-            expect(response.body.message).to.equal('Formato de email inválido.')
-        })
-
-    });
 });
 
-describe('PUT - Teste de API - Gestão de usuarios', () => {
-    it('Deve atualizar um usuario com sucesso', () => {
+describe('PUT - Teste de API - Catalogo de livros', () => {
+    it('Deve atualizar um livro com sucesso', () => {
         cy.api({
             method: 'PUT',
-            url: 'users/10',
+            url: 'books/34',
             headers: { 'Authorization': token },
             body: {
-                name: "Fabio Pinheiro Alterado",
-                email: "fabio.novo.alterado@email.com",
-                password: "novaSenha123alterada"
+                title: "Fluzão 2027 alterado",
+                author:"Fabio pinheiro atualizado",
+                category: "literatura brasileira atualizada"
             }
         }).should(response => {
             expect(response.status).to.equal(200)
-            expect(response.body.message).to.equal('Usuário atualizado com sucesso.')
+            expect(response.body.message).to.equal('Livro atualizado com sucesso.')
         })
     });
-
-    it('Deve atualizar um usuario com sucesso - De forma dinâmica', () => {
-        let email = `fabio${Date.now()}@email.com`
-        cy.cadastrarusuario('Fabio pinheiro', email, 'senha123').then(userId => {
-            cy.api({
-                method: 'PUT',
-                url: 'users/' + userId,
-                headers: { 'Authorization': token },
-                body: {
-                    name: "Fabio Pinheiro Alterado",
-                    email: email,
-                    password: "novaSenha123alterada"
-                }
-            }).should(response => {
-                expect(response.status).to.equal(200)
-                expect(response.body.message).to.equal('Usuário atualizado com sucesso.')
-            })
-        })
-    });
-
-
 
 });
 
-describe('DLETE - Teste de API - Gestão de usuarios', () => {
-    it.skip('Deve excluir um usuario com sucesso', () => {
+describe('DLETE - Teste de API - catalogo de livros', () => {
+    it('Deve excluir um usuario com sucesso', () => {
         cy.api({
             method: 'DELETE',
-            url: 'users/16',
+            url: 'books/34',
             headers: { 'Authorization': token },
         }).should(response => {
             expect(response.status).to.equal(200)
-            expect(response.body.message).to.equal('Usuário removido com sucesso.')
+            expect(response.body.message).to.equal('Livro deletado com sucesso.')
         })
 
     });
 
-    it('Deve excluir um usuario com sucesso - de forma dinâmica', () => {
-        cy.cadastrarusuario('Fabio para deletar', 'email@deletar.com', 'senha123').then( userId => {
-            cy.api({
-                method: 'DELETE',
-                url: `users/${userId}`,
-                headers: { 'Authorization': token },
-            }).should(response => {
-                expect(response.status).to.equal(200)
-                expect(response.body.message).to.equal('Usuário removido com sucesso.')
-            })
-        })
-    });
+
 });

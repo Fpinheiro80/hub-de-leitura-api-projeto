@@ -40,19 +40,19 @@ Cypress.Commands.add('geraToken', (email, senha) => {
 
 })
 
-Cypress.Commands.add('cadastrarusuario', (nome,email,senha) =>{
+Cypress.Commands.add('cadastrarusuario', (titulo, autor, categoria) =>{
      cy.api({
             method: 'POST',
-            url: 'users',
+            url: 'books',
             body: {
-                "name": nome,
-                "email": email,
-                "password": senha
+                "title": titulo,
+                "author": autor,
+                "category": categoria
             }
 
         }).then(response =>{
-            expect(response.status).to.equal(201)
-            return response.body.user.id
+            expect(response.status).to.equal(200)
+            return response.body.book.id
              
         })
 })

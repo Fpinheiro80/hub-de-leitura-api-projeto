@@ -64,7 +64,7 @@ describe('POST - Teste de API - Catalogo de livros', () => {
             url: 'books',
             headers: { 'Authorization': token },
             body: {
-                "title": "Fluzão 2027 - libertadores",
+                "title": "Fluzão 2027 - liberta",
                 "author": "Fábio Pinheiro",
                 "category": "Literatura Brasileira",
                 "total_copies": 2
@@ -83,7 +83,7 @@ describe('PUT - Teste de API - Catalogo de livros', () => {
     it('Deve atualizar um livro com sucesso', () => {
         cy.api({
             method: 'PUT',
-            url: 'books/34',
+            url: 'books/35',
             headers: { 'Authorization': token },
             body: {
                 title: "Fluzão 2027 alterado",
@@ -102,7 +102,7 @@ describe('DLETE - Teste de API - catalogo de livros', () => {
     it('Deve excluir um usuario com sucesso', () => {
         cy.api({
             method: 'DELETE',
-            url: 'books/34',
+            url: 'books/35',
             headers: { 'Authorization': token },
         }).should(response => {
             expect(response.status).to.equal(200)

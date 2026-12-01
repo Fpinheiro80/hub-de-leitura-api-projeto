@@ -32,27 +32,28 @@ Cypress.Commands.add('geraToken', (email, senha) => {
             email: email,
             password: senha
         }
-    }).then((response) =>{
+    }).then((response) => {
         expect(response.status).to.equal(200)
-        return response.body.token 
+        return response.body.token
 
     })
 
 })
 
-Cypress.Commands.add('cadastrarusuario', (titulo, autor, categoria) =>{
-     cy.api({
-            method: 'POST',
-            url: 'books',
-            body: {
-                "title": titulo,
-                "author": autor,
-                "category": categoria
-            }
+Cypress.Commands.add('cadastrarLivro', (token,title, autor, categoria) => {
+    cy.api({
+        method: 'POST',
+        url: 'books',
+        headers: { 'Authorization': token },
+        body: {
+            "title": title,
+            "author": autor,
+            "category": categoria
+        }
 
-        }).then(response =>{
-            expect(response.status).to.equal(200)
-            return response.body.book.id
-             
-        })
+    }).then(response => {
+        expect(response.status).to.equal(201)
+        return response.body.book.id
+
+    })
 })
